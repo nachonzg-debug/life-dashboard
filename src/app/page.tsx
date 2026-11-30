@@ -7,7 +7,6 @@ import { PageHeader, DecoCard, SectionTitle, EmptyState } from "@/components/ui"
 import { EventCard } from "@/components/calendar/EventCard";
 import { TodoList } from "@/components/TodoList";
 import { PushBanner } from "@/components/PushBanner";
-import { WorldIsYours } from "@/components/WorldIsYours";
 import { useLocalStorage } from "@/lib/useLocalStorage";
 import { KEYS } from "@/lib/storageKeys";
 import { expandOccurrences, formatNiceDate } from "@/lib/dates";
@@ -81,8 +80,6 @@ export default function TodayPage() {
           day: "numeric",
         })}
       />
-
-      <WorldIsYours />
 
       <PushBanner />
 
