@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Flame, Target, TrendingUp, RefreshCw } from "lucide-react";
+import { Flame, Target, TrendingUp, RefreshCw, RotateCcw, CalendarClock } from "lucide-react";
 import { v4 as uuid } from "uuid";
 import { PageHeader, DecoCard, SectionTitle, Button } from "@/components/ui";
 import { useLocalStorage } from "@/lib/useLocalStorage";
 import { KEYS } from "@/lib/storageKeys";
-import { buildCfaPlan } from "@/lib/cfaPlan";
+import { buildMilestonePlan, CFA_KEY_DATES, CFA_BACKUP_FINISH_ALL_TOPICS } from "@/lib/cfaMilestones";
 import { currentStreak, groupPlanByTopic, paceStatus, weekTotals } from "@/lib/cfaStats";
-import { daysBetween } from "@/lib/dates";
+import { daysBetween, formatCountdown, formatNiceDate } from "@/lib/dates";
 import { useToday } from "@/lib/useToday";
 import { WeeklyChart } from "@/components/cfa/WeeklyChart";
 import { PlanBlock } from "@/components/cfa/PlanBlock";
@@ -16,9 +16,9 @@ import type { CfaLogEntry, CfaPlanDay, CfaSettings } from "@/lib/types";
 
 const DEFAULT_SETTINGS: CfaSettings = {
   level: "I",
-  examDate: "2027-05-10",
-  dailyTargetMinutes: 130,
-  weeklyTargetHours: 15,
+  examDate: "2027-05-11",
+  dailyTargetMinutes: 214,
+  weeklyTargetHours: 25,
 };
 
 export default function CfaPage() {
@@ -31,17 +31,14 @@ export default function CfaPage() {
   const today = useToday();
   const daysToExam = today ? daysBetween(today, settings.examDate) : 0;
 
-  /* eslint-disable react-hooks/set-state-in-effect --
-     Intentional: generates the plan once storage has hydrated and the
-     client-only clock (today) is known, rather than during render. */
   useEffect(() => {
+    // Intentional: generates the plan once storage has hydrated and the
+    // client-only clock (today) is known, rather than during render.
     if (today && planHydrated && plan.length === 0) {
-      setPlan(buildCfaPlan(settings, today));
-      setShowSettings(true);
+      setPlan(buildMilestonePlan(today, settings.dailyTargetMinutes));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [today, planHydrated]);
-  /* eslint-enable react-hooks/set-state-in-effect */
 
   const blocks = useMemo(() => groupPlanByTopic(plan), [plan]);
   const streak = useMemo(() => (today ? currentStreak(log, today) : 0), [log, today]);
@@ -54,7 +51,14 @@ export default function CfaPage() {
 
   function regeneratePlan() {
     if (!today) return;
-    setPlan(buildCfaPlan(settings, today));
+    setPlan(buildMilestonePlan(today, settings.dailyTargetMinutes));
+  }
+
+  function resetWeeklyStats() {
+    if (!window.confirm("Clear all logged study time? This resets your streak and weekly stats (your plan stays intact).")) {
+      return;
+    }
+    setLog([]);
   }
 
   function logMinutes(minutes: number) {
@@ -122,14 +126,42 @@ export default function CfaPage() {
             />
           </label>
           <p className="text-[11px] text-[#9a9aa4]">
-            Exam date is a placeholder for the May 2027 window — update it once CFA Institute
-            confirms your exact test day.
+            Regenerating replaces the day-by-day plan below with your target-date schedule
+            starting today — any ticked days are lost.
           </p>
           <Button variant="ghost" onClick={regeneratePlan} className="flex w-full items-center justify-center gap-1.5">
             <RefreshCw size={13} /> Regenerate plan from today
           </Button>
         </DecoCard>
       )}
+
+      <section className="mb-5">
+        <SectionTitle>
+          <span className="flex items-center gap-1.5">
+            <CalendarClock size={12} /> Key Dates
+          </span>
+        </SectionTitle>
+        <DecoCard className="space-y-2.5">
+          {CFA_KEY_DATES.map((d) => (
+            <div key={d.label} className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-sm text-[#e7e7ea]">{d.label}</p>
+                {d.note && <p className="text-[11px] text-[#9a9aa4]">{d.note}</p>}
+              </div>
+              <div className="shrink-0 text-right">
+                <p className="text-sm text-[#c7c7cf]">{formatNiceDate(d.date)}</p>
+                <p className="text-[11px] text-[#9a9aa4]">{formatCountdown(daysBetween(today, d.date))}</p>
+              </div>
+            </div>
+          ))}
+          <div className="deco-divider" />
+          <p className="text-[11px] text-[#9a9aa4]">
+            Backup plan: if you fall behind, finish all topics by{" "}
+            <span className="text-[#c7c7cf]">{formatNiceDate(CFA_BACKUP_FINISH_ALL_TOPICS)}</span> and
+            compress review/mocks.
+          </p>
+        </DecoCard>
+      </section>
 
       <section className="mb-5">
         <SectionTitle>Log Today&apos;s Study</SectionTitle>
@@ -150,7 +182,18 @@ export default function CfaPage() {
       </section>
 
       <section className="mb-5">
-        <SectionTitle>Weekly Stats</SectionTitle>
+        <SectionTitle
+          right={
+            <button
+              onClick={resetWeeklyStats}
+              className="flex items-center gap-1 text-[11px] text-[#9a9aa4] hover:text-[#f87171]"
+            >
+              <RotateCcw size={12} /> Reset
+            </button>
+          }
+        >
+          Weekly Stats
+        </SectionTitle>
         <DecoCard>
           <WeeklyChart log={log} targetMinutes={settings.dailyTargetMinutes} today={today} />
           <div className="mt-3 grid grid-cols-3 gap-2 text-center">

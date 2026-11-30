@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Plus, Link2, Megaphone, Trash2 } from "lucide-react";
+import { Plus, Link2, Megaphone, Trash2, RefreshCw } from "lucide-react";
 import { v4 as uuid } from "uuid";
 import { PageHeader, DecoCard, SectionTitle, EmptyState, Button } from "@/components/ui";
 import { useLocalStorage } from "@/lib/useLocalStorage";
@@ -12,10 +12,12 @@ import type { Announcement, Course, Deadline } from "@/lib/types";
 
 const COURSE_COLORS = ["#38bdf8", "#fb7185", "#6366f1", "#7d9cff", "#4ade80", "#f59e0b"];
 
+type SyncStatus = "idle" | "syncing" | "done" | "error";
+
 export default function SchoolPage() {
   const [courses, setCourses] = useLocalStorage<Course[]>(KEYS.courses, []);
   const [deadlines, setDeadlines] = useLocalStorage<Deadline[]>(KEYS.deadlines, []);
-  const [announcements] = useLocalStorage<Announcement[]>(KEYS.announcements, []);
+  const [announcements, setAnnouncements] = useLocalStorage<Announcement[]>(KEYS.announcements, []);
 
   const [courseDraft, setCourseDraft] = useState("");
   const [showCourseForm, setShowCourseForm] = useState(false);
@@ -23,7 +25,34 @@ export default function SchoolPage() {
   const [deadlineDraft, setDeadlineDraft] = useState({ courseId: "", title: "", dueDate: "" });
   const [showDeadlineForm, setShowDeadlineForm] = useState(false);
 
+  const [canvasStatus, setCanvasStatus] = useState<SyncStatus>("idle");
+  const [canvasError, setCanvasError] = useState<string | null>(null);
+
   const today = useToday();
+
+  async function syncCanvas() {
+    setCanvasStatus("syncing");
+    setCanvasError(null);
+    try {
+      const res = await fetch("/api/canvas/sync");
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Sync failed");
+
+      setCourses((prev) => {
+        const incomingIds = new Set(data.courses.map((c: Course) => c.id));
+        return [...data.courses, ...prev.filter((c) => !incomingIds.has(c.id))];
+      });
+      setDeadlines((prev) => [...prev.filter((d) => d.source !== "canvas"), ...data.deadlines]);
+      setAnnouncements((prev) => [
+        ...prev.filter((a) => a.source !== "canvas"),
+        ...data.announcements,
+      ]);
+      setCanvasStatus("done");
+    } catch (err) {
+      setCanvasError(err instanceof Error ? err.message : "Sync failed");
+      setCanvasStatus("error");
+    }
+  }
 
   const sortedDeadlines = useMemo(
     () => [...deadlines].sort((a, b) => a.dueDate.localeCompare(b.dueDate)),
@@ -73,16 +102,22 @@ export default function SchoolPage() {
     <div className="px-5">
       <PageHeader title="School" subtitle="Courses, deadlines and announcements." />
 
-      <DecoCard className="mb-5 flex items-center gap-3 opacity-80">
+      <DecoCard className="mb-5 flex items-center gap-3">
         <Link2 size={18} className="text-neon-cyan" />
         <div className="flex-1">
-          <p className="text-sm text-[#e7e7ea]">Connect Canvas</p>
+          <p className="text-sm text-[#e7e7ea]">Canvas</p>
           <p className="text-xs text-[#9a9aa4]">
-            Auto-import deadlines & announcements — Phase 3 setup step.
+            {canvasStatus === "syncing" && "Syncing…"}
+            {canvasStatus === "done" && "Synced — deadlines and announcements imported."}
+            {canvasStatus === "error" &&
+              (canvasError?.includes("isn't configured")
+                ? "Not connected yet"
+                : `Sync failed: ${canvasError}`)}
+            {canvasStatus === "idle" && "Pull deadlines & announcements from Canvas."}
           </p>
         </div>
-        <Button variant="ghost" disabled>
-          Soon
+        <Button variant="ghost" onClick={syncCanvas} disabled={canvasStatus === "syncing"}>
+          <RefreshCw size={13} className={canvasStatus === "syncing" ? "animate-spin" : ""} />
         </Button>
       </DecoCard>
 
@@ -229,9 +264,7 @@ export default function SchoolPage() {
           </span>
         </SectionTitle>
         {announcements.length === 0 ? (
-          <EmptyState>
-            Will fill in once Canvas is connected (Phase 3) — course announcements appear here.
-          </EmptyState>
+          <EmptyState>Sync Canvas above to pull in course announcements.</EmptyState>
         ) : (
           <div className="space-y-2">
             {announcements.map((a) => (

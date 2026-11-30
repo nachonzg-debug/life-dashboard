@@ -53,6 +53,13 @@ export const CATEGORY_META: Record<
     bg: "bg-orange-400/10",
     border: "border-orange-400/40",
   },
+  apple: {
+    label: "Apple Calendar",
+    dot: "#a1a1aa",
+    text: "text-zinc-300",
+    bg: "bg-zinc-400/10",
+    border: "border-zinc-400/40",
+  },
   other: {
     label: "Other",
     dot: "#9ca3af",
@@ -70,5 +77,6 @@ export const CATEGORY_ORDER: Category[] = [
   "football",
   "gym",
   "friends",
+  "apple",
   "other",
 ];

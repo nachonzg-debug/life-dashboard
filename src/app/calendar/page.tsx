@@ -1,29 +1,70 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { Plus } from "lucide-react";
-import { PageHeader, EmptyState } from "@/components/ui";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Plus, RefreshCw, Apple, ChevronLeft, ChevronRight } from "lucide-react";
+import { PageHeader, EmptyState, Button } from "@/components/ui";
 import { MonthGrid } from "@/components/calendar/MonthGrid";
+import { WeekAgenda } from "@/components/calendar/WeekAgenda";
 import { EventModal } from "@/components/calendar/EventModal";
 import { EventCard } from "@/components/calendar/EventCard";
 import { useLocalStorage } from "@/lib/useLocalStorage";
 import { useToday } from "@/lib/useToday";
 import { KEYS } from "@/lib/storageKeys";
-import { addDays, expandOccurrences, formatNiceDate, toISODate } from "@/lib/dates";
+import {
+  addDays,
+  expandOccurrences,
+  formatNiceDate,
+  startOfWeek,
+  toISODate,
+} from "@/lib/dates";
 import type { CalendarEvent } from "@/lib/types";
 import { v4 as uuid } from "uuid";
+
+type SyncStatus = "idle" | "syncing" | "done" | "error";
+type View = "week" | "month";
 
 export default function CalendarPage() {
   const [events, setEvents] = useLocalStorage<CalendarEvent[]>(KEYS.events, []);
   const today = useToday();
+  const [view, setView] = useState<View>("week");
   const [cursor, setCursor] = useState<{ year: number; month: number } | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  const [weekStart, setWeekStart] = useState<string | null>(null);
   const [modal, setModal] = useState<"closed" | "new" | CalendarEvent>("closed");
+
+  const [appleStatus, setAppleStatus] = useState<SyncStatus>("idle");
+  const [appleError, setAppleError] = useState<string | null>(null);
+  const hasAutoSynced = useRef(false);
+
+  async function syncApple() {
+    setAppleStatus("syncing");
+    setAppleError(null);
+    try {
+      const res = await fetch("/api/calendar/apple");
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Sync failed");
+      setEvents((prev) => [
+        ...prev.filter((e) => e.source !== "apple"),
+        ...(data.events as CalendarEvent[]),
+      ]);
+      setAppleStatus("done");
+    } catch (err) {
+      setAppleError(err instanceof Error ? err.message : "Sync failed");
+      setAppleStatus("error");
+    }
+  }
+
+  useEffect(() => {
+    if (!today || hasAutoSynced.current) return;
+    hasAutoSynced.current = true;
+    syncApple();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [today]);
 
   useEffect(() => {
     if (!today) return;
-    // Intentional: seeds the month/selected-day state from the clock, which
-    // is only known client-side (see useToday).
+    // Intentional: seeds view state from the clock, which is only known
+    // client-side (see useToday).
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setCursor((c) => {
       if (c) return c;
@@ -31,6 +72,7 @@ export default function CalendarPage() {
       return { year: d.getFullYear(), month: d.getMonth() };
     });
     setSelected((s) => s ?? today);
+    setWeekStart((w) => w ?? startOfWeek(today));
   }, [today]);
 
   const gridFrom = useMemo(() => {
@@ -76,54 +118,122 @@ export default function CalendarPage() {
     setModal("closed");
   }
 
-  if (!today || !cursor || !selected) return null;
+  if (!today || !cursor || !selected || !weekStart) return null;
+
+  const weekEnd = addDays(weekStart, 6);
+  const weekLabel =
+    formatNiceDate(weekStart).replace(/^\w+, /, "") + " – " + formatNiceDate(weekEnd).replace(/^\w+, /, "");
 
   return (
     <div className="px-5">
       <PageHeader title="Calendar" subtitle="Everything, colour-coded, in one place." />
 
-      <MonthGrid
-        year={cursor.year}
-        month={cursor.month}
-        today={today}
-        selected={selected}
-        occurrencesByDate={occurrencesByDate}
-        onSelectDay={setSelected}
-        onChangeMonth={(delta) =>
-          setCursor((c) => {
-            const base = c ?? { year: new Date(today + "T00:00:00").getFullYear(), month: new Date(today + "T00:00:00").getMonth() };
-            const d = new Date(base.year, base.month + delta, 1);
-            return { year: d.getFullYear(), month: d.getMonth() };
-          })
-        }
-      />
+      <div className="deco-card mb-4 flex items-center gap-3 px-4 py-3">
+        <Apple size={18} className="shrink-0 text-[#a1a1aa]" />
+        <div className="flex-1">
+          <p className="text-sm text-[#e7e7ea]">Apple Calendar</p>
+          <p className="text-xs text-[#9a9aa4]">
+            {appleStatus === "syncing" && "Syncing…"}
+            {appleStatus === "done" && "Synced"}
+            {appleStatus === "error" &&
+              (appleError?.includes("isn't configured")
+                ? "Not connected yet"
+                : `Sync failed: ${appleError}`)}
+            {appleStatus === "idle" && "Not synced yet"}
+          </p>
+        </div>
+        <Button variant="ghost" onClick={syncApple} disabled={appleStatus === "syncing"} className="shrink-0">
+          <RefreshCw size={13} className={appleStatus === "syncing" ? "animate-spin" : ""} />
+        </Button>
+      </div>
 
-      <div className="mt-5 flex items-center justify-between">
-        <h2 className="text-sm font-medium text-[#c7c7cf]">
-          {formatNiceDate(selected)}
-        </h2>
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <div className="flex rounded-xl bg-white/5 p-1">
+          {(["week", "month"] as View[]).map((v) => (
+            <button
+              key={v}
+              onClick={() => setView(v)}
+              className={`rounded-lg px-4 py-1.5 text-sm font-medium capitalize transition-colors ${
+                view === v ? "bg-[var(--color-gold)] text-white" : "text-[#9a9aa4]"
+              }`}
+            >
+              {v}
+            </button>
+          ))}
+        </div>
         <button
           onClick={() => setModal("new")}
-          className="flex items-center gap-1.5 rounded-xl bg-[var(--color-gold)] px-3 py-1.5 text-xs text-sm font-medium text-white"
+          className="flex items-center gap-1.5 rounded-xl bg-[var(--color-gold)] px-3 py-1.5 text-sm font-medium text-white"
         >
           <Plus size={14} /> Add
         </button>
       </div>
 
-      <div className="mt-3 space-y-2 pb-6">
-        {selectedEvents.length === 0 ? (
-          <EmptyState>Nothing on the books for this day.</EmptyState>
-        ) : (
-          selectedEvents.map((ev) => (
-            <EventCard key={ev.id + ev.date} event={ev} onClick={() => setModal(ev)} />
-          ))
-        )}
-      </div>
+      {view === "week" ? (
+        <>
+          <div className="mb-4 flex items-center justify-between">
+            <button
+              onClick={() => setWeekStart((w) => addDays(w!, -7))}
+              className="rounded-lg p-1.5 text-[var(--color-gold)] hover:bg-white/5"
+              aria-label="Previous week"
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <span className="text-sm font-medium text-[#c7c7cf]">{weekLabel}</span>
+            <button
+              onClick={() => setWeekStart((w) => addDays(w!, 7))}
+              className="rounded-lg p-1.5 text-[var(--color-gold)] hover:bg-white/5"
+              aria-label="Next week"
+            >
+              <ChevronRight size={18} />
+            </button>
+          </div>
+
+          <div className="pb-6">
+            <WeekAgenda
+              startDate={weekStart}
+              today={today}
+              events={events}
+              onSelectEvent={(ev) => setModal(ev)}
+            />
+          </div>
+        </>
+      ) : (
+        <>
+          <MonthGrid
+            year={cursor.year}
+            month={cursor.month}
+            today={today}
+            selected={selected}
+            occurrencesByDate={occurrencesByDate}
+            onSelectDay={setSelected}
+            onChangeMonth={(delta) =>
+              setCursor((c) => {
+                const base = c ?? { year: new Date(today + "T00:00:00").getFullYear(), month: new Date(today + "T00:00:00").getMonth() };
+                const d = new Date(base.year, base.month + delta, 1);
+                return { year: d.getFullYear(), month: d.getMonth() };
+              })
+            }
+          />
+
+          <h2 className="mt-5 text-sm font-medium text-[#c7c7cf]">{formatNiceDate(selected)}</h2>
+
+          <div className="mt-3 space-y-2 pb-6">
+            {selectedEvents.length === 0 ? (
+              <EmptyState>Nothing on the books for this day.</EmptyState>
+            ) : (
+              selectedEvents.map((ev) => (
+                <EventCard key={ev.id + ev.date} event={ev} onClick={() => setModal(ev)} />
+              ))
+            )}
+          </div>
+        </>
+      )}
 
       {modal !== "closed" && (
         <EventModal
           initial={modal === "new" ? undefined : modal}
-          defaultDate={selected}
+          defaultDate={modal === "new" ? (view === "week" ? today : selected) : selected}
           onSave={handleSave}
           onDelete={modal !== "new" ? () => handleDelete((modal as CalendarEvent).id) : undefined}
           onClose={() => setModal("closed")}

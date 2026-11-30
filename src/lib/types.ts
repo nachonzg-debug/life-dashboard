@@ -6,6 +6,7 @@ export type Category =
   | "football"
   | "gym"
   | "friends"
+  | "apple"
   | "other";
 
 export type Recurrence = "none" | "daily" | "weekly" | "biweekly";
@@ -22,7 +23,7 @@ export interface CalendarEvent {
   recurrence: Recurrence;
   recurrenceDays?: number[]; // 0=Sun..6=Sat, for weekly/biweekly
   recurrenceUntil?: string; // ISO date, inclusive end of recurrence
-  source: "manual" | "canvas" | "outlook-solid" | "outlook-university";
+  source: "manual" | "canvas" | "outlook-solid" | "outlook-university" | "apple";
   remindMinutesBefore?: number;
 }
 
@@ -59,6 +60,7 @@ export interface Announcement {
   body: string;
   postedAt: string;
   read: boolean;
+  source: "manual" | "canvas";
 }
 
 export interface EmailAccountPrefs {
