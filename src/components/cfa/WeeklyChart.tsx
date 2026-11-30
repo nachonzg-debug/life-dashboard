@@ -28,7 +28,7 @@ export function WeeklyChart({
         x2={width}
         y1={targetY}
         y2={targetY}
-        stroke="#2de3e0"
+        stroke="#38bdf8"
         strokeDasharray="4 4"
         strokeWidth={1}
         opacity={0.6}
@@ -48,19 +48,19 @@ export function WeeklyChart({
               width={barWidth}
               height={barHeight}
               rx={2}
-              fill={met ? "#d4af37" : "#7d0f22"}
+              fill={met ? "#6366f1" : "#3a3a42"}
               opacity={v === 0 ? 0.15 : 1}
-              style={met ? { filter: "drop-shadow(0 0 4px rgba(212,175,55,0.6))" } : undefined}
+              style={met ? { filter: "drop-shadow(0 0 4px rgba(99,102,241,0.6))" } : undefined}
             />
             {v === 0 && (
-              <rect x={x} y={height - 2} width={barWidth} height={2} rx={1} fill="#3a2f28" />
+              <rect x={x} y={height - 2} width={barWidth} height={2} rx={1} fill="#35353c" />
             )}
             <text
               x={x + barWidth / 2}
               y={height + 16}
               textAnchor="middle"
               fontSize={10}
-              fill="#8a8077"
+              fill="#9a9aa4"
             >
               {label}
             </text>

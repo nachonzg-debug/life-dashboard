@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Calendar, school deadlines, email alerts, CFA prep and kitchen tracker.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0a0a0d",
-    theme_color: "#0a0a0d",
+    background_color: "#0c0c10",
+    theme_color: "#0c0c10",
     orientation: "portrait",
     icons: [
       { src: "/icons/192", sizes: "192x192", type: "image/png", purpose: "any" },

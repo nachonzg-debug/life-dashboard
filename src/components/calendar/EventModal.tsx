@@ -51,33 +51,33 @@ export function EventModal({
   return (
     <div className="fixed inset-0 z-30 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center">
       <div className="deco-card max-h-[88vh] w-full max-w-md overflow-y-auto rounded-t-3xl sm:rounded-3xl">
-        <div className="flex items-center justify-between border-b border-[rgba(212,175,55,0.2)] px-4 py-3">
-          <h3 className="font-display text-sm uppercase tracking-wide text-gold-glow">
+        <div className="flex items-center justify-between border-b border-[rgba(99,102,241,0.2)] px-4 py-3">
+          <h3 className="text-sm font-medium text-[#c7c7cf]">
             {initial ? "Edit Event" : "New Event"}
           </h3>
-          <button onClick={onClose} className="text-[#a79b8c] hover:text-white">
+          <button onClick={onClose} className="text-[#b4b4bd] hover:text-white">
             <X size={18} />
           </button>
         </div>
 
         <div className="space-y-4 px-4 py-4">
-          <label className="block text-xs text-[#a79b8c]">
+          <label className="block text-xs text-[#b4b4bd]">
             Title
             <input
               autoFocus
               value={form.title}
               onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
-              className="mt-1 w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none focus:border-[var(--color-gold)]"
+              className="mt-1 w-full rounded-xl border border-[rgba(99,102,241,0.3)] bg-black/40 px-3 py-2 text-sm text-[#e7e7ea] outline-none focus:border-[var(--color-gold)]"
               placeholder="Corporate Finance lecture"
             />
           </label>
 
-          <label className="block text-xs text-[#a79b8c]">
+          <label className="block text-xs text-[#b4b4bd]">
             Category
             <select
               value={form.category}
               onChange={(e) => setForm((f) => ({ ...f, category: e.target.value as Category }))}
-              className="mt-1 w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none focus:border-[var(--color-gold)]"
+              className="mt-1 w-full rounded-xl border border-[rgba(99,102,241,0.3)] bg-black/40 px-3 py-2 text-sm text-[#e7e7ea] outline-none focus:border-[var(--color-gold)]"
             >
               {CATEGORY_ORDER.map((cat) => (
                 <option key={cat} value={cat}>
@@ -88,41 +88,41 @@ export function EventModal({
           </label>
 
           <div className="grid grid-cols-2 gap-3">
-            <label className="block text-xs text-[#a79b8c]">
+            <label className="block text-xs text-[#b4b4bd]">
               Date
               <input
                 type="date"
                 value={form.date}
                 onChange={(e) => setForm((f) => ({ ...f, date: e.target.value }))}
-                className="mt-1 w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none focus:border-[var(--color-gold)]"
+                className="mt-1 w-full rounded-xl border border-[rgba(99,102,241,0.3)] bg-black/40 px-3 py-2 text-sm text-[#e7e7ea] outline-none focus:border-[var(--color-gold)]"
               />
             </label>
-            <label className="block text-xs text-[#a79b8c]">
+            <label className="block text-xs text-[#b4b4bd]">
               Time (optional)
               <input
                 type="time"
                 value={form.time ?? ""}
                 onChange={(e) => setForm((f) => ({ ...f, time: e.target.value || undefined }))}
-                className="mt-1 w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none focus:border-[var(--color-gold)]"
+                className="mt-1 w-full rounded-xl border border-[rgba(99,102,241,0.3)] bg-black/40 px-3 py-2 text-sm text-[#e7e7ea] outline-none focus:border-[var(--color-gold)]"
               />
             </label>
           </div>
 
-          <label className="block text-xs text-[#a79b8c]">
+          <label className="block text-xs text-[#b4b4bd]">
             Location (optional)
             <input
               value={form.location ?? ""}
               onChange={(e) => setForm((f) => ({ ...f, location: e.target.value || undefined }))}
-              className="mt-1 w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none focus:border-[var(--color-gold)]"
+              className="mt-1 w-full rounded-xl border border-[rgba(99,102,241,0.3)] bg-black/40 px-3 py-2 text-sm text-[#e7e7ea] outline-none focus:border-[var(--color-gold)]"
             />
           </label>
 
-          <label className="block text-xs text-[#a79b8c]">
+          <label className="block text-xs text-[#b4b4bd]">
             Repeats
             <select
               value={form.recurrence}
               onChange={(e) => setForm((f) => ({ ...f, recurrence: e.target.value as Recurrence }))}
-              className="mt-1 w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none focus:border-[var(--color-gold)]"
+              className="mt-1 w-full rounded-xl border border-[rgba(99,102,241,0.3)] bg-black/40 px-3 py-2 text-sm text-[#e7e7ea] outline-none focus:border-[var(--color-gold)]"
             >
               <option value="none">Does not repeat</option>
               <option value="daily">Daily</option>
@@ -133,7 +133,7 @@ export function EventModal({
 
           {(form.recurrence === "weekly" || form.recurrence === "biweekly") && (
             <div>
-              <p className="mb-1.5 text-xs text-[#a79b8c]">On these days</p>
+              <p className="mb-1.5 text-xs text-[#b4b4bd]">On these days</p>
               <div className="flex gap-1.5">
                 {WEEKDAY_LABELS.map((label, idx) => (
                   <button
@@ -142,8 +142,8 @@ export function EventModal({
                     onClick={() => toggleWeekday(idx)}
                     className={`flex h-8 w-8 items-center justify-center rounded-full text-[11px] ${
                       (form.recurrenceDays ?? []).includes(idx)
-                        ? "bg-[var(--color-gold)] text-black"
-                        : "border border-[rgba(212,175,55,0.3)] text-[#a79b8c]"
+                        ? "bg-[var(--color-gold)] text-white"
+                        : "border border-[rgba(99,102,241,0.3)] text-[#b4b4bd]"
                     }`}
                   >
                     {label[0]}
@@ -154,7 +154,7 @@ export function EventModal({
           )}
 
           {form.recurrence !== "none" && (
-            <label className="block text-xs text-[#a79b8c]">
+            <label className="block text-xs text-[#b4b4bd]">
               Repeat until (optional)
               <input
                 type="date"
@@ -162,23 +162,23 @@ export function EventModal({
                 onChange={(e) =>
                   setForm((f) => ({ ...f, recurrenceUntil: e.target.value || undefined }))
                 }
-                className="mt-1 w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none focus:border-[var(--color-gold)]"
+                className="mt-1 w-full rounded-xl border border-[rgba(99,102,241,0.3)] bg-black/40 px-3 py-2 text-sm text-[#e7e7ea] outline-none focus:border-[var(--color-gold)]"
               />
             </label>
           )}
 
-          <label className="block text-xs text-[#a79b8c]">
+          <label className="block text-xs text-[#b4b4bd]">
             Notes (optional)
             <textarea
               value={form.notes ?? ""}
               onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value || undefined }))}
               rows={2}
-              className="mt-1 w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none focus:border-[var(--color-gold)]"
+              className="mt-1 w-full rounded-xl border border-[rgba(99,102,241,0.3)] bg-black/40 px-3 py-2 text-sm text-[#e7e7ea] outline-none focus:border-[var(--color-gold)]"
             />
           </label>
         </div>
 
-        <div className="flex items-center justify-between gap-2 border-t border-[rgba(212,175,55,0.2)] px-4 py-3">
+        <div className="flex items-center justify-between gap-2 border-t border-[rgba(99,102,241,0.2)] px-4 py-3">
           {initial && onDelete ? (
             <Button variant="danger" onClick={onDelete}>
               Delete

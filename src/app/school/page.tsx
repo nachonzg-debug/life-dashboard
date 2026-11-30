@@ -10,7 +10,7 @@ import { daysBetween, formatCountdown, formatNiceDate } from "@/lib/dates";
 import { useToday } from "@/lib/useToday";
 import type { Announcement, Course, Deadline } from "@/lib/types";
 
-const COURSE_COLORS = ["#2de3e0", "#ff2bd6", "#d4af37", "#7d9cff", "#4ade80", "#f59e0b"];
+const COURSE_COLORS = ["#38bdf8", "#fb7185", "#6366f1", "#7d9cff", "#4ade80", "#f59e0b"];
 
 export default function SchoolPage() {
   const [courses, setCourses] = useLocalStorage<Course[]>(KEYS.courses, []);
@@ -76,8 +76,8 @@ export default function SchoolPage() {
       <DecoCard className="mb-5 flex items-center gap-3 opacity-80">
         <Link2 size={18} className="text-neon-cyan" />
         <div className="flex-1">
-          <p className="text-sm text-[#f1e6d0]">Connect Canvas</p>
-          <p className="text-xs text-[#8a8077]">
+          <p className="text-sm text-[#e7e7ea]">Connect Canvas</p>
+          <p className="text-xs text-[#9a9aa4]">
             Auto-import deadlines & announcements — Phase 3 setup step.
           </p>
         </div>
@@ -105,7 +105,7 @@ export default function SchoolPage() {
               onChange={(e) => setCourseDraft(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && addCourse()}
               placeholder="Course name"
-              className="flex-1 rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none focus:border-[var(--color-gold)]"
+              className="flex-1 rounded-xl border border-[rgba(99,102,241,0.3)] bg-black/40 px-3 py-2 text-sm text-[#e7e7ea] outline-none focus:border-[var(--color-gold)]"
             />
             <Button onClick={addCourse}>Add</Button>
           </div>
@@ -151,7 +151,7 @@ export default function SchoolPage() {
             <select
               value={deadlineDraft.courseId}
               onChange={(e) => setDeadlineDraft((d) => ({ ...d, courseId: e.target.value }))}
-              className="w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
+              className="w-full rounded-xl border border-[rgba(99,102,241,0.3)] bg-black/40 px-3 py-2 text-sm text-[#e7e7ea] outline-none"
             >
               <option value="">Select course</option>
               {courses.map((c) => (
@@ -164,13 +164,13 @@ export default function SchoolPage() {
               value={deadlineDraft.title}
               onChange={(e) => setDeadlineDraft((d) => ({ ...d, title: e.target.value }))}
               placeholder="Problem set 3"
-              className="w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
+              className="w-full rounded-xl border border-[rgba(99,102,241,0.3)] bg-black/40 px-3 py-2 text-sm text-[#e7e7ea] outline-none"
             />
             <input
               type="date"
               value={deadlineDraft.dueDate}
               onChange={(e) => setDeadlineDraft((d) => ({ ...d, dueDate: e.target.value }))}
-              className="w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
+              className="w-full rounded-xl border border-[rgba(99,102,241,0.3)] bg-black/40 px-3 py-2 text-sm text-[#e7e7ea] outline-none"
             />
             <Button onClick={addDeadline} className="w-full">
               Add Deadline
@@ -198,21 +198,21 @@ export default function SchoolPage() {
                     className="h-4 w-4 accent-[var(--color-gold)]"
                   />
                   <div className="flex-1">
-                    <p className={`text-sm ${d.done ? "text-[#5c5349] line-through" : "text-[#f1e6d0]"}`}>
+                    <p className={`text-sm ${d.done ? "text-[#6b6b74] line-through" : "text-[#e7e7ea]"}`}>
                       {d.title}
                     </p>
-                    <p className="text-[11px]" style={{ color: course?.color ?? "#8a8077" }}>
+                    <p className="text-[11px]" style={{ color: course?.color ?? "#9a9aa4" }}>
                       {course?.name ?? "Unknown course"}
                     </p>
                   </div>
                   <span
                     className={`text-xs ${
-                      d.done ? "text-[#5c5349]" : urgent ? "text-[#ff6b7a]" : "text-neon-cyan"
+                      d.done ? "text-[#6b6b74]" : urgent ? "text-[#f87171]" : "text-neon-cyan"
                     }`}
                   >
                     {formatCountdown(days)}
                   </span>
-                  <button onClick={() => removeDeadline(d.id)} className="text-[#6b625a] hover:text-[#ff6b7a]">
+                  <button onClick={() => removeDeadline(d.id)} className="text-[#76767f] hover:text-[#f87171]">
                     <Trash2 size={13} />
                   </button>
                 </div>
@@ -236,8 +236,8 @@ export default function SchoolPage() {
           <div className="space-y-2">
             {announcements.map((a) => (
               <DecoCard key={a.id}>
-                <p className="text-sm text-[#f1e6d0]">{a.title}</p>
-                <p className="mt-1 text-xs text-[#8a8077]">{formatNiceDate(a.postedAt.slice(0, 10))}</p>
+                <p className="text-sm text-[#e7e7ea]">{a.title}</p>
+                <p className="mt-1 text-xs text-[#9a9aa4]">{formatNiceDate(a.postedAt.slice(0, 10))}</p>
               </DecoCard>
             ))}
           </div>

@@ -87,8 +87,8 @@ export default function TodayPage() {
         <DecoCard className="mb-4 flex items-center gap-3">
           <Dumbbell size={20} className="text-neon-pink" />
           <div>
-            <p className="text-sm text-[#f1e6d0]">Gym day</p>
-            <p className="text-xs text-[#8a8077]">
+            <p className="text-sm text-[#e7e7ea]">Gym day</p>
+            <p className="text-xs text-[#9a9aa4]">
               {gymToday.time ? `At ${gymToday.time}` : "Sometime today"} — don&apos;t skip it.
             </p>
           </div>
@@ -98,7 +98,7 @@ export default function TodayPage() {
       <section className="mb-5">
         <SectionTitle
           right={
-            <Link href="/calendar" className="flex items-center text-[11px] text-[#8a8077]">
+            <Link href="/calendar" className="flex items-center text-[11px] text-[#9a9aa4]">
               Calendar <ChevronRight size={12} />
             </Link>
           }
@@ -117,7 +117,7 @@ export default function TodayPage() {
       <section className="mb-5">
         <SectionTitle
           right={
-            <Link href="/school" className="flex items-center text-[11px] text-[#8a8077]">
+            <Link href="/school" className="flex items-center text-[11px] text-[#9a9aa4]">
               School <ChevronRight size={12} />
             </Link>
           }
@@ -133,8 +133,8 @@ export default function TodayPage() {
                 <div className="flex items-center gap-2">
                   <BookOpen size={14} className="text-cyan-300" />
                   <div>
-                    <p className="text-sm text-[#f1e6d0]">{d.title}</p>
-                    <p className="text-[11px] text-[#8a8077]">{courseName(d.courseId)}</p>
+                    <p className="text-sm text-[#e7e7ea]">{d.title}</p>
+                    <p className="text-[11px] text-[#9a9aa4]">{courseName(d.courseId)}</p>
                   </div>
                 </div>
                 <span className="text-xs text-neon-cyan">{formatNiceDate(d.dueDate)}</span>
@@ -147,7 +147,7 @@ export default function TodayPage() {
       <section className="mb-5">
         <SectionTitle
           right={
-            <Link href="/cfa" className="flex items-center text-[11px] text-[#8a8077]">
+            <Link href="/cfa" className="flex items-center text-[11px] text-[#9a9aa4]">
               CFA <ChevronRight size={12} />
             </Link>
           }
@@ -158,8 +158,8 @@ export default function TodayPage() {
           {todaysPlan ? (
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-[#f1e6d0]">{todaysPlan.topic}</p>
-                <p className="text-xs text-[#8a8077]">
+                <p className="text-sm text-[#e7e7ea]">{todaysPlan.topic}</p>
+                <p className="text-xs text-[#9a9aa4]">
                   Target {Math.round(todaysPlan.targetMinutes / 6) / 10}h
                 </p>
               </div>
@@ -167,11 +167,11 @@ export default function TodayPage() {
                 <p className="font-display text-lg text-gold-glow">
                   {Math.round((todaysMinutes / 6) / 10)}h
                 </p>
-                <p className="text-[11px] text-[#8a8077]">logged today</p>
+                <p className="text-[11px] text-[#9a9aa4]">logged today</p>
               </div>
             </div>
           ) : (
-            <p className="text-sm text-[#8a8077]">
+            <p className="text-sm text-[#9a9aa4]">
               No study plan yet. Set your level and exam date on the CFA tab.
             </p>
           )}
@@ -181,7 +181,7 @@ export default function TodayPage() {
       <section className="mb-5">
         <SectionTitle
           right={
-            <Link href="/email" className="flex items-center text-[11px] text-[#8a8077]">
+            <Link href="/email" className="flex items-center text-[11px] text-[#9a9aa4]">
               Email <ChevronRight size={12} />
             </Link>
           }
@@ -196,8 +196,8 @@ export default function TodayPage() {
               <div key={e.id} className="flex items-center gap-2 rounded-xl bg-black/20 px-3 py-2">
                 <Mail size={14} className="text-neon-pink" />
                 <div className="flex-1">
-                  <p className="text-sm text-[#f1e6d0]">{e.subject}</p>
-                  <p className="text-[11px] text-[#8a8077]">
+                  <p className="text-sm text-[#e7e7ea]">{e.subject}</p>
+                  <p className="text-[11px] text-[#9a9aa4]">
                     {e.from} · {e.account === "university" ? "University" : "SOLID"}
                   </p>
                 </div>

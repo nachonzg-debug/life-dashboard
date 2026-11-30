@@ -18,12 +18,12 @@ export function EventCard({
       className="flex w-full items-start gap-3 rounded-xl border-l-2 bg-black/20 px-3 py-2.5 text-left hover:bg-black/30"
       style={{ borderColor: meta.dot }}
     >
-      <div className="w-14 shrink-0 pt-0.5 text-right text-[11px] text-[#a79b8c]">
+      <div className="w-14 shrink-0 pt-0.5 text-right text-[11px] text-[#b4b4bd]">
         {event.time ?? "All day"}
       </div>
       <div className="flex-1">
-        <p className="text-sm text-[#f1e6d0]">{event.title}</p>
-        <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-[#8a8077]">
+        <p className="text-sm text-[#e7e7ea]">{event.title}</p>
+        <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-[#9a9aa4]">
           <span style={{ color: meta.dot }}>{meta.label}</span>
           {event.location && (
             <span className="flex items-center gap-1">
@@ -37,7 +37,7 @@ export function EventCard({
           )}
         </div>
       </div>
-      {event.time && <Clock size={13} className="mt-1 text-[#4a443e]" />}
+      {event.time && <Clock size={13} className="mt-1 text-[#4b4b54]" />}
     </button>
   );
 }

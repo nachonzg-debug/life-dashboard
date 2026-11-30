@@ -42,11 +42,11 @@ export function TodoList({
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && add()}
           placeholder="Add a to-do..."
-          className="flex-1 rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none focus:border-[var(--color-gold)]"
+          className="flex-1 rounded-xl border border-[rgba(99,102,241,0.3)] bg-black/40 px-3 py-2 text-sm text-[#e7e7ea] outline-none focus:border-[var(--color-gold)]"
         />
         <button
           onClick={add}
-          className="rounded-xl bg-[var(--color-gold)] px-3 text-black hover:bg-[var(--color-gold-bright)]"
+          className="rounded-xl bg-[var(--color-gold)] px-3 text-white hover:bg-[var(--color-gold-bright)]"
         >
           <Plus size={16} />
         </button>
@@ -69,12 +69,12 @@ export function TodoList({
               />
               <span
                 className={`flex-1 text-sm ${
-                  t.done ? "text-[#5c5349] line-through" : "text-[#f1e6d0]"
+                  t.done ? "text-[#6b6b74] line-through" : "text-[#e7e7ea]"
                 }`}
               >
                 {t.title}
               </span>
-              <button onClick={() => remove(t.id)} className="text-[#6b625a] hover:text-[#ff6b7a]">
+              <button onClick={() => remove(t.id)} className="text-[#76767f] hover:text-[#f87171]">
                 <Trash2 size={14} />
               </button>
             </div>

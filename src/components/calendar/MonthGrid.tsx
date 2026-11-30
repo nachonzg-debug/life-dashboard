@@ -48,24 +48,24 @@ export function MonthGrid({
       <div className="mb-2 flex items-center justify-between px-1">
         <button
           onClick={() => onChangeMonth(-1)}
-          className="rounded-xl p-1 text-[var(--color-gold)] hover:bg-[rgba(212,175,55,0.1)]"
+          className="rounded-xl p-1 text-[var(--color-gold)] hover:bg-[rgba(99,102,241,0.1)]"
           aria-label="Previous month"
         >
           <ChevronLeft size={18} />
         </button>
-        <span className="font-display text-sm uppercase tracking-wide text-gold-glow">
+        <span className="text-sm font-medium text-[#c7c7cf]">
           {monthLabel}
         </span>
         <button
           onClick={() => onChangeMonth(1)}
-          className="rounded-xl p-1 text-[var(--color-gold)] hover:bg-[rgba(212,175,55,0.1)]"
+          className="rounded-xl p-1 text-[var(--color-gold)] hover:bg-[rgba(99,102,241,0.1)]"
           aria-label="Next month"
         >
           <ChevronRight size={18} />
         </button>
       </div>
 
-      <div className="grid grid-cols-7 gap-1 text-center text-[10px] text-[#8a8077]">
+      <div className="grid grid-cols-7 gap-1 text-center text-[10px] text-[#9a9aa4]">
         {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
           <div key={i}>{d}</div>
         ))}
@@ -85,10 +85,10 @@ export function MonthGrid({
               onClick={() => onSelectDay(iso)}
               className={`relative flex aspect-square flex-col items-center justify-center rounded-xl text-xs transition-colors ${
                 isSelected
-                  ? "bg-[var(--color-gold)] text-black font-semibold"
+                  ? "bg-[var(--color-gold)] text-white font-medium"
                   : inMonth
-                  ? "text-[#d8cdbb] hover:bg-[rgba(212,175,55,0.08)]"
-                  : "text-[#4a443e]"
+                  ? "text-[#c7c7cf] hover:bg-[rgba(99,102,241,0.08)]"
+                  : "text-[#4b4b54]"
               } ${isToday && !isSelected ? "ring-1 ring-[var(--color-cyan)]" : ""}`}
             >
               <span>{Number(iso.slice(8, 10))}</span>

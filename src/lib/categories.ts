@@ -6,21 +6,21 @@ export const CATEGORY_META: Record<
 > = {
   course: {
     label: "Courses",
-    dot: "#2de3e0",
+    dot: "#38bdf8",
     text: "text-cyan-300",
     bg: "bg-cyan-400/10",
     border: "border-cyan-400/40",
   },
   solid: {
     label: "SOLID",
-    dot: "#d4af37",
-    text: "text-[#f3d675]",
+    dot: "#6366f1",
+    text: "text-[#818cf8]",
     bg: "bg-amber-400/10",
     border: "border-amber-400/40",
   },
   bep: {
     label: "BEP",
-    dot: "#ff2bd6",
+    dot: "#fb7185",
     text: "text-pink-300",
     bg: "bg-pink-400/10",
     border: "border-pink-400/40",
@@ -41,7 +41,7 @@ export const CATEGORY_META: Record<
   },
   gym: {
     label: "Gym",
-    dot: "#b3182f",
+    dot: "#ef4444",
     text: "text-red-300",
     bg: "bg-red-500/10",
     border: "border-red-500/40",

@@ -83,29 +83,29 @@ export default function CfaPage() {
       {showSettings && (
         <DecoCard className="mb-5 space-y-3">
           <div className="grid grid-cols-2 gap-3">
-            <label className="block text-xs text-[#a79b8c]">
+            <label className="block text-xs text-[#b4b4bd]">
               Level
               <select
                 value={settings.level}
                 onChange={(e) => setSettings((s) => ({ ...s, level: e.target.value as CfaSettings["level"] }))}
-                className="mt-1 w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
+                className="mt-1 w-full rounded-xl border border-[rgba(99,102,241,0.3)] bg-black/40 px-3 py-2 text-sm text-[#e7e7ea] outline-none"
               >
                 <option value="I">Level I</option>
                 <option value="II">Level II</option>
                 <option value="III">Level III</option>
               </select>
             </label>
-            <label className="block text-xs text-[#a79b8c]">
+            <label className="block text-xs text-[#b4b4bd]">
               Exam date
               <input
                 type="date"
                 value={settings.examDate}
                 onChange={(e) => setSettings((s) => ({ ...s, examDate: e.target.value }))}
-                className="mt-1 w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
+                className="mt-1 w-full rounded-xl border border-[rgba(99,102,241,0.3)] bg-black/40 px-3 py-2 text-sm text-[#e7e7ea] outline-none"
               />
             </label>
           </div>
-          <label className="block text-xs text-[#a79b8c]">
+          <label className="block text-xs text-[#b4b4bd]">
             Weekly target (hours)
             <input
               type="number"
@@ -118,10 +118,10 @@ export default function CfaPage() {
                   dailyTargetMinutes: Math.round((hours * 60) / 7),
                 }));
               }}
-              className="mt-1 w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
+              className="mt-1 w-full rounded-xl border border-[rgba(99,102,241,0.3)] bg-black/40 px-3 py-2 text-sm text-[#e7e7ea] outline-none"
             />
           </label>
-          <p className="text-[11px] text-[#8a8077]">
+          <p className="text-[11px] text-[#9a9aa4]">
             Exam date is a placeholder for the May 2027 window — update it once CFA Institute
             confirms your exact test day.
           </p>
@@ -134,13 +134,13 @@ export default function CfaPage() {
       <section className="mb-5">
         <SectionTitle>Log Today&apos;s Study</SectionTitle>
         <DecoCard>
-          <p className="mb-2 text-xs text-[#8a8077]">Today&apos;s topic: {todaysTopic || "—"}</p>
+          <p className="mb-2 text-xs text-[#9a9aa4]">Today&apos;s topic: {todaysTopic || "—"}</p>
           <div className="flex gap-2">
             {[15, 30, 60, 90].map((m) => (
               <button
                 key={m}
                 onClick={() => logMinutes(m)}
-                className="flex-1 rounded-xl border border-[rgba(212,175,55,0.3)] py-2 text-xs text-[#d8cdbb] hover:bg-[rgba(212,175,55,0.08)]"
+                className="flex-1 rounded-xl border border-[rgba(99,102,241,0.3)] py-2 text-xs text-[#c7c7cf] hover:bg-[rgba(99,102,241,0.08)]"
               >
                 +{m < 60 ? `${m}m` : `${m / 60}h`}
               </button>
@@ -158,24 +158,24 @@ export default function CfaPage() {
               <p className="flex items-center justify-center gap-1 font-display text-lg text-gold-glow">
                 <Flame size={14} /> {streak}
               </p>
-              <p className="text-[10px] text-[#8a8077]">day streak</p>
+              <p className="text-[10px] text-[#9a9aa4]">day streak</p>
             </div>
             <div>
               <p className="font-display text-lg text-gold-glow">
                 {week.hours.toFixed(1)} / {settings.weeklyTargetHours}h
               </p>
-              <p className="text-[10px] text-[#8a8077]">this week</p>
+              <p className="text-[10px] text-[#9a9aa4]">this week</p>
             </div>
             <div>
               <p
                 className={`flex items-center justify-center gap-1 font-display text-lg ${
-                  pace.status === "behind" ? "text-[#ff6b7a]" : "text-neon-cyan"
+                  pace.status === "behind" ? "text-[#f87171]" : "text-neon-cyan"
                 }`}
               >
                 <TrendingUp size={14} />{" "}
                 {pace.status === "ahead" ? "Ahead" : pace.status === "on-pace" ? "On pace" : "Behind"}
               </p>
-              <p className="text-[10px] text-[#8a8077]">vs. plan</p>
+              <p className="text-[10px] text-[#9a9aa4]">vs. plan</p>
             </div>
           </div>
         </DecoCard>

@@ -32,8 +32,8 @@ export function PlanBlock({
         className="flex w-full items-center justify-between px-4 py-3 text-left"
       >
         <div>
-          <p className="text-sm text-[#f1e6d0]">{topic}</p>
-          <p className="text-[11px] text-[#8a8077]">
+          <p className="text-sm text-[#e7e7ea]">{topic}</p>
+          <p className="text-[11px] text-[#9a9aa4]">
             {formatNiceDate(dates[0])} – {formatNiceDate(dates[dates.length - 1])} · {doneCount}/
             {dates.length} days
           </p>
@@ -45,7 +45,7 @@ export function PlanBlock({
       </button>
 
       {open && (
-        <div className="space-y-1 border-t border-[rgba(212,175,55,0.15)] px-4 py-3">
+        <div className="space-y-1 border-t border-[rgba(99,102,241,0.15)] px-4 py-3">
           {dates.map((d) => {
             const day = planByDate.get(d);
             if (!day) return null;
@@ -53,7 +53,7 @@ export function PlanBlock({
               <label
                 key={d}
                 className={`flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-xs ${
-                  d === today ? "bg-[rgba(212,175,55,0.1)]" : ""
+                  d === today ? "bg-[rgba(99,102,241,0.1)]" : ""
                 }`}
               >
                 <input
@@ -62,7 +62,7 @@ export function PlanBlock({
                   onChange={() => onToggle(d)}
                   className="h-3.5 w-3.5 accent-[var(--color-gold)]"
                 />
-                <span className={day.done ? "text-[#5c5349] line-through" : "text-[#d8cdbb]"}>
+                <span className={day.done ? "text-[#6b6b74] line-through" : "text-[#c7c7cf]"}>
                   {formatNiceDate(d)}
                 </span>
               </label>
