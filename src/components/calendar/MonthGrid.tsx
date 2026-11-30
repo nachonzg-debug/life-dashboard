@@ -48,7 +48,7 @@ export function MonthGrid({
       <div className="mb-2 flex items-center justify-between px-1">
         <button
           onClick={() => onChangeMonth(-1)}
-          className="rounded p-1 text-[var(--color-gold)] hover:bg-[rgba(212,175,55,0.1)]"
+          className="rounded-xl p-1 text-[var(--color-gold)] hover:bg-[rgba(212,175,55,0.1)]"
           aria-label="Previous month"
         >
           <ChevronLeft size={18} />
@@ -58,7 +58,7 @@ export function MonthGrid({
         </span>
         <button
           onClick={() => onChangeMonth(1)}
-          className="rounded p-1 text-[var(--color-gold)] hover:bg-[rgba(212,175,55,0.1)]"
+          className="rounded-xl p-1 text-[var(--color-gold)] hover:bg-[rgba(212,175,55,0.1)]"
           aria-label="Next month"
         >
           <ChevronRight size={18} />
@@ -83,7 +83,7 @@ export function MonthGrid({
             <button
               key={iso}
               onClick={() => onSelectDay(iso)}
-              className={`relative flex aspect-square flex-col items-center justify-center rounded-sm text-xs transition-colors ${
+              className={`relative flex aspect-square flex-col items-center justify-center rounded-xl text-xs transition-colors ${
                 isSelected
                   ? "bg-[var(--color-gold)] text-black font-semibold"
                   : inMonth

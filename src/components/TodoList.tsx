@@ -42,11 +42,11 @@ export function TodoList({
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && add()}
           placeholder="Add a to-do..."
-          className="flex-1 rounded border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none focus:border-[var(--color-gold)]"
+          className="flex-1 rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none focus:border-[var(--color-gold)]"
         />
         <button
           onClick={add}
-          className="rounded bg-[var(--color-gold)] px-3 text-black hover:bg-[var(--color-gold-bright)]"
+          className="rounded-xl bg-[var(--color-gold)] px-3 text-black hover:bg-[var(--color-gold-bright)]"
         >
           <Plus size={16} />
         </button>
@@ -59,7 +59,7 @@ export function TodoList({
           sorted.map((t) => (
             <div
               key={t.id}
-              className="flex items-center gap-2 rounded-sm bg-black/20 px-3 py-2"
+              className="flex items-center gap-2 rounded-xl bg-black/20 px-3 py-2"
             >
               <input
                 type="checkbox"

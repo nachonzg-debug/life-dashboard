@@ -7,6 +7,7 @@ import { PageHeader, DecoCard, SectionTitle, EmptyState } from "@/components/ui"
 import { EventCard } from "@/components/calendar/EventCard";
 import { TodoList } from "@/components/TodoList";
 import { PushBanner } from "@/components/PushBanner";
+import { WorldIsYours } from "@/components/WorldIsYours";
 import { useLocalStorage } from "@/lib/useLocalStorage";
 import { KEYS } from "@/lib/storageKeys";
 import { expandOccurrences, formatNiceDate } from "@/lib/dates";
@@ -81,6 +82,8 @@ export default function TodayPage() {
         })}
       />
 
+      <WorldIsYours />
+
       <PushBanner />
 
       {gymToday && (
@@ -129,7 +132,7 @@ export default function TodayPage() {
             <EmptyState>No upcoming deadlines logged.</EmptyState>
           ) : (
             dueSoon.map((d) => (
-              <div key={d.id} className="flex items-center justify-between rounded-sm bg-black/20 px-3 py-2">
+              <div key={d.id} className="flex items-center justify-between rounded-xl bg-black/20 px-3 py-2">
                 <div className="flex items-center gap-2">
                   <BookOpen size={14} className="text-cyan-300" />
                   <div>
@@ -193,7 +196,7 @@ export default function TodayPage() {
             <EmptyState>Inbox is quiet.</EmptyState>
           ) : (
             importantEmails.map((e) => (
-              <div key={e.id} className="flex items-center gap-2 rounded-sm bg-black/20 px-3 py-2">
+              <div key={e.id} className="flex items-center gap-2 rounded-xl bg-black/20 px-3 py-2">
                 <Mail size={14} className="text-neon-pink" />
                 <div className="flex-1">
                   <p className="text-sm text-[#f1e6d0]">{e.subject}</p>

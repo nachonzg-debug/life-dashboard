@@ -52,7 +52,7 @@ export function PlanBlock({
             return (
               <label
                 key={d}
-                className={`flex items-center gap-2.5 rounded-sm px-2 py-1.5 text-xs ${
+                className={`flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-xs ${
                   d === today ? "bg-[rgba(212,175,55,0.1)]" : ""
                 }`}
               >

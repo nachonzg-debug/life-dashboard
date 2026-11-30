@@ -84,7 +84,7 @@ export default function KitchenPage() {
           </SectionTitle>
           <div className="space-y-1.5">
             {runningOut.map((p) => (
-              <div key={p.id} className="flex items-center justify-between rounded-sm bg-[rgba(179,24,47,0.1)] px-3 py-2">
+              <div key={p.id} className="flex items-center justify-between rounded-xl bg-[rgba(179,24,47,0.1)] px-3 py-2">
                 <span className="text-sm text-[#f1e6d0]">{p.name}</span>
                 <span className="text-xs text-[#ff6b7a]">
                   {p.estimatedRunOutDate ? formatCountdown(daysBetween(today, p.estimatedRunOutDate)) : "marked low"}
@@ -113,20 +113,20 @@ export default function KitchenPage() {
               value={draft.name}
               onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
               placeholder="Item name (e.g. rice)"
-              className="w-full rounded border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
+              className="w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
             />
             <div className="grid grid-cols-2 gap-2">
               <input
                 value={draft.quantity}
                 onChange={(e) => setDraft((d) => ({ ...d, quantity: e.target.value }))}
                 placeholder="Quantity (e.g. 2 bags)"
-                className="w-full rounded border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
+                className="w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
               />
               <input
                 type="date"
                 value={draft.runOutDate}
                 onChange={(e) => setDraft((d) => ({ ...d, runOutDate: e.target.value }))}
-                className="w-full rounded border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
+                className="w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
               />
             </div>
             <p className="text-[11px] text-[#8a8077]">
@@ -143,7 +143,7 @@ export default function KitchenPage() {
         ) : (
           <div className="space-y-1.5">
             {pantry.map((p) => (
-              <div key={p.id} className="flex items-center gap-3 rounded-sm bg-black/20 px-3 py-2">
+              <div key={p.id} className="flex items-center gap-3 rounded-xl bg-black/20 px-3 py-2">
                 <button
                   onClick={() => toggleLowStock(p.id)}
                   className={`h-2.5 w-2.5 rounded-full ${p.lowStock ? "bg-[#ff6b7a]" : "bg-[#3a2f28]"}`}

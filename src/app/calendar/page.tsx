@@ -104,7 +104,7 @@ export default function CalendarPage() {
         </h2>
         <button
           onClick={() => setModal("new")}
-          className="flex items-center gap-1.5 rounded-sm bg-[var(--color-gold)] px-3 py-1.5 text-xs font-display uppercase text-black shadow-[0_0_14px_rgba(212,175,55,0.35)]"
+          className="flex items-center gap-1.5 rounded-xl bg-[var(--color-gold)] px-3 py-1.5 text-xs font-display uppercase text-black shadow-[0_0_14px_rgba(212,175,55,0.35)]"
         >
           <Plus size={14} /> Add
         </button>

@@ -59,7 +59,7 @@ function ActiveNavLinks() {
 
 export function BottomNav() {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-20 border-t border-[rgba(212,175,55,0.25)] bg-[rgba(5,5,6,0.92)] backdrop-blur-md pb-[env(safe-area-inset-bottom)]">
+    <nav className="fixed bottom-0 left-0 right-0 z-20 rounded-t-3xl border-t border-[rgba(212,175,55,0.25)] bg-[rgba(5,5,6,0.92)] backdrop-blur-md pb-[env(safe-area-inset-bottom)]">
       <div className="relative mx-auto flex max-w-xl">
         <Suspense fallback={<NavLinks pathname="" />}>
           <ActiveNavLinks />

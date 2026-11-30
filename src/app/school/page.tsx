@@ -105,7 +105,7 @@ export default function SchoolPage() {
               onChange={(e) => setCourseDraft(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && addCourse()}
               placeholder="Course name"
-              className="flex-1 rounded border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none focus:border-[var(--color-gold)]"
+              className="flex-1 rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none focus:border-[var(--color-gold)]"
             />
             <Button onClick={addCourse}>Add</Button>
           </div>
@@ -151,7 +151,7 @@ export default function SchoolPage() {
             <select
               value={deadlineDraft.courseId}
               onChange={(e) => setDeadlineDraft((d) => ({ ...d, courseId: e.target.value }))}
-              className="w-full rounded border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
+              className="w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
             >
               <option value="">Select course</option>
               {courses.map((c) => (
@@ -164,13 +164,13 @@ export default function SchoolPage() {
               value={deadlineDraft.title}
               onChange={(e) => setDeadlineDraft((d) => ({ ...d, title: e.target.value }))}
               placeholder="Problem set 3"
-              className="w-full rounded border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
+              className="w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
             />
             <input
               type="date"
               value={deadlineDraft.dueDate}
               onChange={(e) => setDeadlineDraft((d) => ({ ...d, dueDate: e.target.value }))}
-              className="w-full rounded border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
+              className="w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
             />
             <Button onClick={addDeadline} className="w-full">
               Add Deadline
@@ -189,7 +189,7 @@ export default function SchoolPage() {
               return (
                 <div
                   key={d.id}
-                  className="flex items-center gap-3 rounded-sm bg-black/20 px-3 py-2.5"
+                  className="flex items-center gap-3 rounded-xl bg-black/20 px-3 py-2.5"
                 >
                   <input
                     type="checkbox"

@@ -46,7 +46,7 @@ export function SectionTitle({ children, right }: { children: ReactNode; right?:
 
 export function EmptyState({ children }: { children: ReactNode }) {
   return (
-    <p className="rounded border border-dashed border-[rgba(212,175,55,0.25)] px-4 py-6 text-center text-sm text-[#8a8077]">
+    <p className="rounded-xl border border-dashed border-[rgba(212,175,55,0.25)] px-4 py-6 text-center text-sm text-[#8a8077]">
       {children}
     </p>
   );
@@ -68,7 +68,7 @@ export function Button({
   className?: string;
 }) {
   const base =
-    "font-display text-xs uppercase tracking-wide px-4 py-2 rounded-sm transition-colors disabled:opacity-40";
+    "font-display text-xs uppercase tracking-wide px-4 py-2 rounded-xl transition-colors disabled:opacity-40";
   const styles = {
     primary:
       "bg-[var(--color-gold)] text-black hover:bg-[var(--color-gold-bright)] shadow-[0_0_14px_rgba(212,175,55,0.35)]",

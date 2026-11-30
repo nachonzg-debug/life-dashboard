@@ -15,7 +15,7 @@ export function EventCard({
   return (
     <button
       onClick={onClick}
-      className="flex w-full items-start gap-3 rounded-sm border-l-2 bg-black/20 px-3 py-2.5 text-left hover:bg-black/30"
+      className="flex w-full items-start gap-3 rounded-xl border-l-2 bg-black/20 px-3 py-2.5 text-left hover:bg-black/30"
       style={{ borderColor: meta.dot }}
     >
       <div className="w-14 shrink-0 pt-0.5 text-right text-[11px] text-[#a79b8c]">

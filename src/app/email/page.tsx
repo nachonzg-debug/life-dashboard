@@ -126,7 +126,7 @@ export default function EmailPage() {
                 onChange={(e) => setKeywordDraft((d) => ({ ...d, [p.account]: e.target.value }))}
                 onKeyDown={(e) => e.key === "Enter" && addKeyword(p.account)}
                 placeholder="add keyword"
-                className="flex-1 rounded border border-[rgba(212,175,55,0.3)] bg-black/40 px-2.5 py-1.5 text-xs text-[#f1e6d0] outline-none"
+                className="flex-1 rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-2.5 py-1.5 text-xs text-[#f1e6d0] outline-none"
               />
               <button onClick={() => addKeyword(p.account)} className="text-[var(--color-gold)]">
                 <Plus size={16} />
@@ -152,7 +152,7 @@ export default function EmailPage() {
             <select
               value={draft.account}
               onChange={(e) => setDraft((d) => ({ ...d, account: e.target.value as "university" | "solid" }))}
-              className="w-full rounded border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
+              className="w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
             >
               <option value="university">University</option>
               <option value="solid">SOLID</option>
@@ -161,13 +161,13 @@ export default function EmailPage() {
               value={draft.from}
               onChange={(e) => setDraft((d) => ({ ...d, from: e.target.value }))}
               placeholder="From"
-              className="w-full rounded border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
+              className="w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
             />
             <input
               value={draft.subject}
               onChange={(e) => setDraft((d) => ({ ...d, subject: e.target.value }))}
               placeholder="Subject"
-              className="w-full rounded border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
+              className="w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
             />
             <Button onClick={addNotification} className="w-full">
               Add
@@ -184,7 +184,7 @@ export default function EmailPage() {
             <EmptyState>No important emails logged.</EmptyState>
           ) : (
             notifications.map((n) => (
-              <div key={n.id} className="flex items-center gap-2 rounded-sm bg-black/20 px-3 py-2">
+              <div key={n.id} className="flex items-center gap-2 rounded-xl bg-black/20 px-3 py-2">
                 <Mail size={14} className={n.read ? "text-[#6b625a]" : "text-neon-pink"} />
                 <button className="flex-1 text-left" onClick={() => toggleRead(n.id)}>
                   <p className={`text-sm ${n.read ? "text-[#6b625a] line-through" : "text-[#f1e6d0]"}`}>

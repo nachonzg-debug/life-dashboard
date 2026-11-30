@@ -88,7 +88,7 @@ export default function CfaPage() {
               <select
                 value={settings.level}
                 onChange={(e) => setSettings((s) => ({ ...s, level: e.target.value as CfaSettings["level"] }))}
-                className="mt-1 w-full rounded border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
+                className="mt-1 w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
               >
                 <option value="I">Level I</option>
                 <option value="II">Level II</option>
@@ -101,7 +101,7 @@ export default function CfaPage() {
                 type="date"
                 value={settings.examDate}
                 onChange={(e) => setSettings((s) => ({ ...s, examDate: e.target.value }))}
-                className="mt-1 w-full rounded border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
+                className="mt-1 w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
               />
             </label>
           </div>
@@ -118,7 +118,7 @@ export default function CfaPage() {
                   dailyTargetMinutes: Math.round((hours * 60) / 7),
                 }));
               }}
-              className="mt-1 w-full rounded border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
+              className="mt-1 w-full rounded-xl border border-[rgba(212,175,55,0.3)] bg-black/40 px-3 py-2 text-sm text-[#f1e6d0] outline-none"
             />
           </label>
           <p className="text-[11px] text-[#8a8077]">
@@ -140,7 +140,7 @@ export default function CfaPage() {
               <button
                 key={m}
                 onClick={() => logMinutes(m)}
-                className="flex-1 rounded-sm border border-[rgba(212,175,55,0.3)] py-2 text-xs text-[#d8cdbb] hover:bg-[rgba(212,175,55,0.08)]"
+                className="flex-1 rounded-xl border border-[rgba(212,175,55,0.3)] py-2 text-xs text-[#d8cdbb] hover:bg-[rgba(212,175,55,0.08)]"
               >
                 +{m < 60 ? `${m}m` : `${m / 60}h`}
               </button>
