@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# dev-only local data store (Phase 1 push subscriptions; replaced by a real DB in Phase 2)
+/.data
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

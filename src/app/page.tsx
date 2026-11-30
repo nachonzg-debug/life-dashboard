@@ -1,69 +1,220 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import Link from "next/link";
+import { useMemo } from "react";
+import { Dumbbell, Mail, CheckSquare, BookOpen, ChevronRight } from "lucide-react";
+import { PageHeader, DecoCard, SectionTitle, EmptyState } from "@/components/ui";
+import { EventCard } from "@/components/calendar/EventCard";
+import { TodoList } from "@/components/TodoList";
+import { PushBanner } from "@/components/PushBanner";
+import { useLocalStorage } from "@/lib/useLocalStorage";
+import { KEYS } from "@/lib/storageKeys";
+import { expandOccurrences, formatNiceDate } from "@/lib/dates";
+import { useToday } from "@/lib/useToday";
+import type {
+  CalendarEvent,
+  Course,
+  Deadline,
+  EmailNotification,
+  Todo,
+  CfaLogEntry,
+  CfaPlanDay,
+} from "@/lib/types";
+
+export default function TodayPage() {
+  const [events] = useLocalStorage<CalendarEvent[]>(KEYS.events, []);
+  const [todos, setTodos] = useLocalStorage<Todo[]>(KEYS.todos, []);
+  const [courses] = useLocalStorage<Course[]>(KEYS.courses, []);
+  const [deadlines] = useLocalStorage<Deadline[]>(KEYS.deadlines, []);
+  const [emailNotifications] = useLocalStorage<EmailNotification[]>(KEYS.emailNotifications, []);
+  const [cfaPlan] = useLocalStorage<CfaPlanDay[]>(KEYS.cfaPlan, []);
+  const [cfaLog] = useLocalStorage<CfaLogEntry[]>(KEYS.cfaLog, []);
+
+  const today = useToday();
+
+  const todaysEvents = useMemo(() => {
+    if (!today) return [];
+    const out: CalendarEvent[] = [];
+    for (const ev of events) {
+      if (expandOccurrences(ev, today, today).length > 0) out.push(ev);
+    }
+    return out.sort((a, b) => (a.time ?? "99:99").localeCompare(b.time ?? "99:99"));
+  }, [events, today]);
+
+  const dueSoon = useMemo(
+    () =>
+      !today
+        ? []
+        : deadlines
+            .filter((d) => !d.done && d.dueDate >= today)
+            .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
+            .slice(0, 4),
+    [deadlines, today]
+  );
+
+  const importantEmails = useMemo(
+    () => emailNotifications.filter((e) => e.important && !e.read).slice(0, 4),
+    [emailNotifications]
+  );
+
+  const todaysPlan = cfaPlan.find((d) => d.date === today);
+  const todaysMinutes = cfaLog
+    .filter((l) => l.date === today)
+    .reduce((sum, l) => sum + l.minutes, 0);
+
+  const gymToday = todaysEvents.find((e) => e.category === "gym");
+
+  function courseName(courseId: string) {
+    return courses.find((c) => c.id === courseId)?.name ?? "Course";
+  }
+
+  if (!today) return null;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="px-5">
+      <PageHeader
+        title="Today"
+        subtitle={new Date(today + "T00:00:00").toLocaleDateString(undefined, {
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+        })}
+      />
+
+      <PushBanner />
+
+      {gymToday && (
+        <DecoCard className="mb-4 flex items-center gap-3">
+          <Dumbbell size={20} className="text-neon-pink" />
+          <div>
+            <p className="text-sm text-[#f1e6d0]">Gym day</p>
+            <p className="text-xs text-[#8a8077]">
+              {gymToday.time ? `At ${gymToday.time}` : "Sometime today"} — don&apos;t skip it.
+            </p>
+          </div>
+        </DecoCard>
+      )}
+
+      <section className="mb-5">
+        <SectionTitle
+          right={
+            <Link href="/calendar" className="flex items-center text-[11px] text-[#8a8077]">
+              Calendar <ChevronRight size={12} />
+            </Link>
+          }
+        >
+          Today&apos;s Schedule
+        </SectionTitle>
+        <div className="space-y-2">
+          {todaysEvents.length === 0 ? (
+            <EmptyState>Nothing scheduled today.</EmptyState>
+          ) : (
+            todaysEvents.map((ev) => <EventCard key={ev.id} event={ev} />)
+          )}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="mb-5">
+        <SectionTitle
+          right={
+            <Link href="/school" className="flex items-center text-[11px] text-[#8a8077]">
+              School <ChevronRight size={12} />
+            </Link>
+          }
+        >
+          Due Soon
+        </SectionTitle>
+        <div className="space-y-2">
+          {dueSoon.length === 0 ? (
+            <EmptyState>No upcoming deadlines logged.</EmptyState>
+          ) : (
+            dueSoon.map((d) => (
+              <div key={d.id} className="flex items-center justify-between rounded-sm bg-black/20 px-3 py-2">
+                <div className="flex items-center gap-2">
+                  <BookOpen size={14} className="text-cyan-300" />
+                  <div>
+                    <p className="text-sm text-[#f1e6d0]">{d.title}</p>
+                    <p className="text-[11px] text-[#8a8077]">{courseName(d.courseId)}</p>
+                  </div>
+                </div>
+                <span className="text-xs text-neon-cyan">{formatNiceDate(d.dueDate)}</span>
+              </div>
+            ))
+          )}
         </div>
-      </main>
+      </section>
+
+      <section className="mb-5">
+        <SectionTitle
+          right={
+            <Link href="/cfa" className="flex items-center text-[11px] text-[#8a8077]">
+              CFA <ChevronRight size={12} />
+            </Link>
+          }
+        >
+          CFA Study Block
+        </SectionTitle>
+        <DecoCard>
+          {todaysPlan ? (
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-[#f1e6d0]">{todaysPlan.topic}</p>
+                <p className="text-xs text-[#8a8077]">
+                  Target {Math.round(todaysPlan.targetMinutes / 6) / 10}h
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="font-display text-lg text-gold-glow">
+                  {Math.round((todaysMinutes / 6) / 10)}h
+                </p>
+                <p className="text-[11px] text-[#8a8077]">logged today</p>
+              </div>
+            </div>
+          ) : (
+            <p className="text-sm text-[#8a8077]">
+              No study plan yet. Set your level and exam date on the CFA tab.
+            </p>
+          )}
+        </DecoCard>
+      </section>
+
+      <section className="mb-5">
+        <SectionTitle
+          right={
+            <Link href="/email" className="flex items-center text-[11px] text-[#8a8077]">
+              Email <ChevronRight size={12} />
+            </Link>
+          }
+        >
+          Important Unread
+        </SectionTitle>
+        <div className="space-y-2">
+          {importantEmails.length === 0 ? (
+            <EmptyState>Inbox is quiet.</EmptyState>
+          ) : (
+            importantEmails.map((e) => (
+              <div key={e.id} className="flex items-center gap-2 rounded-sm bg-black/20 px-3 py-2">
+                <Mail size={14} className="text-neon-pink" />
+                <div className="flex-1">
+                  <p className="text-sm text-[#f1e6d0]">{e.subject}</p>
+                  <p className="text-[11px] text-[#8a8077]">
+                    {e.from} · {e.account === "university" ? "University" : "SOLID"}
+                  </p>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      </section>
+
+      <section className="mb-8">
+        <SectionTitle>
+          <span className="flex items-center gap-1.5">
+            <CheckSquare size={12} /> To-Do
+          </span>
+        </SectionTitle>
+        <TodoList todos={todos} setTodos={setTodos} />
+      </section>
     </div>
   );
 }
