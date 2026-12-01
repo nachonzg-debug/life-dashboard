@@ -40,7 +40,7 @@ export default function CalendarPage() {
     setAppleStatus("syncing");
     setAppleError(null);
     try {
-      const res = await fetch("/api/calendar/apple");
+      const res = await fetch("/api/calendar/apple", { cache: "no-store" });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Sync failed");
       setEvents((prev) => [
