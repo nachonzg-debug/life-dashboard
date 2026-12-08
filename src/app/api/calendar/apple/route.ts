@@ -1,8 +1,5 @@
 import { fetchAppleCalendarEvents } from "@/lib/appleCalendar";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
-
 export async function GET() {
   try {
     const events = await fetchAppleCalendarEvents();
