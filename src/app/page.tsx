@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { Dumbbell, Mail, CheckSquare, BookOpen, ChevronRight } from "lucide-react";
-import { PageHeader, DecoCard, SectionTitle, EmptyState } from "@/components/ui";
+import { Dumbbell, Mail, CheckSquare, BookOpen, ChevronRight, Users, LineChart } from "lucide-react";
+import { DecoCard, SectionTitle, EmptyState } from "@/components/ui";
 import { EventCard } from "@/components/calendar/EventCard";
 import { TodoList } from "@/components/TodoList";
 import { PushBanner } from "@/components/PushBanner";
@@ -11,6 +11,8 @@ import { useLocalStorage } from "@/lib/useLocalStorage";
 import { KEYS } from "@/lib/storageKeys";
 import { expandOccurrences, formatNiceDate } from "@/lib/dates";
 import { useToday } from "@/lib/useToday";
+import { useGreeting } from "@/lib/useGreeting";
+import { gymForDate } from "@/lib/gym";
 import type {
   CalendarEvent,
   Course,
@@ -62,38 +64,100 @@ export default function TodayPage() {
     .filter((l) => l.date === today)
     .reduce((sum, l) => sum + l.minutes, 0);
 
-  const gymToday = todaysEvents.find((e) => e.category === "gym");
+  const gymWorkout = today ? gymForDate(today) : null;
 
   function courseName(courseId: string) {
     return courses.find((c) => c.id === courseId)?.name ?? "Course";
   }
 
+  const greeting = useGreeting();
+  const openTodos = useMemo(() => todos.filter((t) => !t.done), [todos]);
+
   if (!today) return null;
+
+  const cfaTargetHours = todaysPlan ? Math.round((todaysPlan.targetMinutes / 6)) / 10 : null;
+  const cfaLoggedHours = Math.round((todaysMinutes / 6)) / 10;
 
   return (
     <div className="px-5">
-      <PageHeader
-        title="Today"
-        subtitle={new Date(today + "T00:00:00").toLocaleDateString(undefined, {
-          weekday: "long",
-          month: "long",
-          day: "numeric",
-        })}
-      />
+      <header className="pt-8 pb-5">
+        <h1 className="font-display text-3xl font-semibold text-[#f2f2f4]">
+          {greeting ?? "Hello"}
+        </h1>
+        <p className="mt-1 text-sm text-[#9a9aa4]">
+          {new Date(today + "T00:00:00").toLocaleDateString(undefined, {
+            weekday: "long",
+            month: "long",
+            day: "numeric",
+          })}
+        </p>
+      </header>
 
       <PushBanner />
 
-      {gymToday && (
-        <DecoCard className="mb-4 flex items-center gap-3">
-          <Dumbbell size={20} className="text-neon-pink" />
-          <div>
-            <p className="text-sm text-[#e7e7ea]">Gym day</p>
-            <p className="text-xs text-[#9a9aa4]">
-              {gymToday.time ? `At ${gymToday.time}` : "Sometime today"} — don&apos;t skip it.
-            </p>
+      <section className="mb-5">
+        <SectionTitle>Daily Brief</SectionTitle>
+        <DecoCard className="space-y-4">
+          <div className="flex items-center gap-3">
+            <LineChart size={18} className="shrink-0 text-neon-cyan" />
+            <div className="flex-1">
+              <p className="text-sm text-[#e7e7ea]">CFA Study</p>
+              <p className="text-xs text-[#9a9aa4]">
+                {cfaTargetHours
+                  ? `${cfaLoggedHours}h logged of ${cfaTargetHours}h target${
+                      todaysPlan ? ` · ${todaysPlan.topic}` : ""
+                    }`
+                  : "No study plan yet — set it up on the CFA tab."}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3">
+            <Users size={18} className="mt-0.5 shrink-0 text-neon-pink" />
+            <div className="flex-1">
+              <p className="text-sm text-[#e7e7ea]">Meetings</p>
+              {todaysEvents.length === 0 ? (
+                <p className="text-xs text-[#9a9aa4]">Nothing on the calendar today.</p>
+              ) : (
+                <ul className="mt-1 space-y-0.5">
+                  {todaysEvents.map((ev) => (
+                    <li key={ev.id} className="text-xs text-[#9a9aa4]">
+                      {ev.time ? `${ev.time} — ` : ""}
+                      {ev.title}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3">
+            <CheckSquare size={18} className="mt-0.5 shrink-0 text-[var(--color-gold-bright)]" />
+            <div className="flex-1">
+              <p className="text-sm text-[#e7e7ea]">To-Do</p>
+              {openTodos.length === 0 ? (
+                <p className="text-xs text-[#9a9aa4]">Nothing on your list. Nice.</p>
+              ) : (
+                <ul className="mt-1 space-y-0.5">
+                  {openTodos.slice(0, 5).map((t) => (
+                    <li key={t.id} className="text-xs text-[#9a9aa4]">
+                      {t.title}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <Dumbbell size={18} className="shrink-0 text-green-400" />
+            <div className="flex-1">
+              <p className="text-sm text-[#e7e7ea]">Gym</p>
+              <p className="text-xs text-[#9a9aa4]">{gymWorkout ?? "Rest day"}</p>
+            </div>
           </div>
         </DecoCard>
-      )}
+      </section>
 
       <section className="mb-5">
         <SectionTitle

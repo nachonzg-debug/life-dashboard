@@ -10,6 +10,7 @@ import {
   Mail,
   LineChart,
   ChefHat,
+  Newspaper,
 } from "lucide-react";
 
 const TABS = [
@@ -19,6 +20,7 @@ const TABS = [
   { href: "/email", label: "Email", Icon: Mail },
   { href: "/cfa", label: "CFA", Icon: LineChart },
   { href: "/kitchen", label: "Kitchen", Icon: ChefHat },
+  { href: "/news", label: "News", Icon: Newspaper },
 ];
 
 function NavLinks({ pathname }: { pathname: string }) {
