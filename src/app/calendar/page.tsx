@@ -187,6 +187,11 @@ export default function CalendarPage() {
         </Button>
       </div>
 
+      <p className="-mt-2 mb-4 text-[11px] text-[#76767f]">
+        Synced data lives on this device only — tap sync again on any other phone or
+        browser you use.
+      </p>
+
       <div className="mb-4 flex items-center justify-between gap-3">
         <div className="flex rounded-xl bg-white/5 p-1">
           {(["week", "month"] as View[]).map((v) => (

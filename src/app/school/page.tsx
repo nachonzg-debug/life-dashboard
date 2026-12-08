@@ -113,13 +113,17 @@ export default function SchoolPage() {
               (canvasError?.includes("isn't configured")
                 ? "Not connected yet"
                 : `Sync failed: ${canvasError}`)}
-            {canvasStatus === "idle" && "Pull deadlines & announcements from Canvas."}
+            {canvasStatus === "idle" && "Tap to sync — saved on this device only."}
           </p>
         </div>
         <Button variant="ghost" onClick={syncCanvas} disabled={canvasStatus === "syncing"}>
           <RefreshCw size={13} className={canvasStatus === "syncing" ? "animate-spin" : ""} />
         </Button>
       </DecoCard>
+      <p className="-mt-3 mb-5 text-[11px] text-[#76767f]">
+        Synced data lives on this device only — tap the sync button again on any other
+        phone or browser you use.
+      </p>
 
       <section className="mb-6">
         <SectionTitle
