@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Plus, RefreshCw, Apple, ChevronLeft, ChevronRight } from "lucide-react";
+import { Plus, RefreshCw, Apple, Mail, ChevronLeft, ChevronRight } from "lucide-react";
 import { PageHeader, EmptyState, Button } from "@/components/ui";
 import { MonthGrid } from "@/components/calendar/MonthGrid";
 import { WeekAgenda } from "@/components/calendar/WeekAgenda";
@@ -34,6 +34,8 @@ export default function CalendarPage() {
 
   const [appleStatus, setAppleStatus] = useState<SyncStatus>("idle");
   const [appleError, setAppleError] = useState<string | null>(null);
+  const [solidStatus, setSolidStatus] = useState<SyncStatus>("idle");
+  const [solidError, setSolidError] = useState<string | null>(null);
   const hasAutoSynced = useRef(false);
 
   async function syncApple() {
@@ -54,10 +56,29 @@ export default function CalendarPage() {
     }
   }
 
+  async function syncSolid() {
+    setSolidStatus("syncing");
+    setSolidError(null);
+    try {
+      const res = await fetch("/api/calendar/outlook-solid", { cache: "no-store" });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Sync failed");
+      setEvents((prev) => [
+        ...prev.filter((e) => e.source !== "outlook-solid"),
+        ...(data.events as CalendarEvent[]),
+      ]);
+      setSolidStatus("done");
+    } catch (err) {
+      setSolidError(err instanceof Error ? err.message : "Sync failed");
+      setSolidStatus("error");
+    }
+  }
+
   useEffect(() => {
     if (!today || hasAutoSynced.current) return;
     hasAutoSynced.current = true;
     syncApple();
+    syncSolid();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [today]);
 
@@ -144,6 +165,25 @@ export default function CalendarPage() {
         </div>
         <Button variant="ghost" onClick={syncApple} disabled={appleStatus === "syncing"} className="shrink-0">
           <RefreshCw size={13} className={appleStatus === "syncing" ? "animate-spin" : ""} />
+        </Button>
+      </div>
+
+      <div className="deco-card mb-4 flex items-center gap-3 px-4 py-3">
+        <Mail size={18} className="shrink-0 text-[#a1a1aa]" />
+        <div className="flex-1">
+          <p className="text-sm text-[#e7e7ea]">SOLID Outlook</p>
+          <p className="text-xs text-[#9a9aa4]">
+            {solidStatus === "syncing" && "Syncing…"}
+            {solidStatus === "done" && "Synced"}
+            {solidStatus === "error" &&
+              (solidError?.includes("isn't connected")
+                ? "Not connected yet"
+                : `Sync failed: ${solidError}`)}
+            {solidStatus === "idle" && "Not synced yet"}
+          </p>
+        </div>
+        <Button variant="ghost" onClick={syncSolid} disabled={solidStatus === "syncing"} className="shrink-0">
+          <RefreshCw size={13} className={solidStatus === "syncing" ? "animate-spin" : ""} />
         </Button>
       </div>
 
