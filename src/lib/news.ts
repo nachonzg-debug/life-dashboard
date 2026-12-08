@@ -1,3 +1,5 @@
+import { translateToEnglish } from "./translate";
+
 export interface NewsItem {
   region: "netherlands" | "spain" | "world";
   label: string;
@@ -6,18 +8,26 @@ export interface NewsItem {
   source: string;
 }
 
-const FEEDS: { region: NewsItem["region"]; label: string; source: string; url: string }[] = [
+const FEEDS: {
+  region: NewsItem["region"];
+  label: string;
+  source: string;
+  url: string;
+  lang?: "nl" | "es";
+}[] = [
   {
     region: "netherlands",
     label: "Netherlands",
     source: "NOS",
     url: "https://feeds.nos.nl/nosnieuwsalgemeen",
+    lang: "nl",
   },
   {
     region: "spain",
     label: "Spain",
     source: "elDiario.es",
     url: "https://www.eldiario.es/rss/",
+    lang: "es",
   },
   {
     region: "world",
@@ -62,7 +72,8 @@ async function fetchFeed(feed: (typeof FEEDS)[number]): Promise<NewsItem | null>
     const xml = await res.text();
     const item = firstItem(xml);
     if (!item) return null;
-    return { region: feed.region, label: feed.label, source: feed.source, ...item };
+    const title = feed.lang ? await translateToEnglish(item.title, feed.lang) : item.title;
+    return { region: feed.region, label: feed.label, source: feed.source, title, link: item.link };
   } catch {
     return null;
   }
